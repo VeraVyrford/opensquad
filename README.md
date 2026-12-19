@@ -313,3 +313,44 @@ Community contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to l
 ## License
 
 MIT — use it however you want.
+
+
+## Alert Rules
+
+Example Prometheus alerting rules (`monitoring/alerts.yml`):
+
+```yaml
+groups:
+  - name: opensquad
+    interval: 30s
+    rules:
+      - alert: HighErrorRate
+        expr: rate(http_server_requests_seconds_count{status=~"5.."}[5m]) > 0.01
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "5xx rate {{ $value | humanizePercentage }}"
+
+      - alert: SlowResponse
+        expr: histogram_quantile(0.99, rate(http_server_requests_seconds_bucket[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "P99 latency {{ $value }}s exceeds 2s"
+
+      - alert: DBConnectionPoolExhausted
+        expr: hikaricp_connections_active / hikaricp_connections_max > 0.9
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Connection pool at {{ $value | humanizePercentage }}"
+
+      - alert: PodCrashLooping
+        expr: rate(kube_pod_container_status_restarts_total[15m]) > 0
+        for: 10m
+        labels:
+          severity: critical
+```
