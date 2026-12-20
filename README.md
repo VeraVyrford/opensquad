@@ -375,3 +375,29 @@ opensquad uses a multi-level cache strategy.
 
 ### Observability
 Cache hit/miss exposed as Micrometer metrics.
+
+
+## Extending opensquad
+
+opensquad exposes several extension points for customization.
+
+### 1. Custom Filter/Interceptor
+```java
+@Component
+public class MyFilter implements OncePerRequestFilter {
+  // Pre/post processing on every request
+}
+```
+
+### 2. Event Listeners
+```java
+@EventListener
+public void onItemCreated(ItemCreatedEvent e) {
+  // React to domain events
+}
+```
+
+### 3. Property Overrides
+Any Spring property can be overridden via `application-*.yml` or environment variables.
+
+Full guide: [docs/extension-points.md](docs/extension-points.md)
