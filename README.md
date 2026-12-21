@@ -401,3 +401,32 @@ public void onItemCreated(ItemCreatedEvent e) {
 Any Spring property can be overridden via `application-*.yml` or environment variables.
 
 Full guide: [docs/extension-points.md](docs/extension-points.md)
+
+
+## SDK Installation
+
+### Maven
+```xml
+<dependency>
+  <groupId>com.example</groupId>
+  <artifactId>opensquad-sdk</artifactId>
+  <version>1.2.0</version>
+</dependency>
+```
+
+### Gradle (Kotlin)
+```kotlin
+implementation("com.example:opensquad-sdk:1.2.0")
+```
+
+### pip
+```bash
+pip install opensquad-sdk
+```
+
+### npm
+```bash
+npm install @example/repo-sdk
+```
+
+All SDKs are auto-generated from OpenAPI — always in sync.
